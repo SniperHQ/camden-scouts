@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Camden Scouts</title>
+    <style>
+        /* Very basic reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f5f5;
+        }
+        
+        /* Header */
+        header {
+            background: #7A0A0A; /* Maroon */
+            color: white;
+            padding: 1rem 0;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo h1 {
+            color: #D4AF37; /* Gold */
+        }
+        
+        /* Navigation */
+        nav {
+            display: flex;
+            gap: 20px;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+        }
+        
+        nav a:hover {
+            background: #5a0808;
+        }
+        
+        nav a.active {
+            background: #D4AF37;
+            color: #7A0A0A;
+        }
+        
+        /* Main Content */
+        main {
+            padding: 2rem 0;
+            min-height: 80vh;
+        }
+        
+        .page {
+            display: none;
+        }
+        
+        .page.active {
+            display: block;
+        }
+        
+        .page-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .page-header h1 {
+            color: #7A0A0A;
+            margin-bottom: 1rem;
+        }
+        
+        /* Cards */
+        .card {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+        
+        /* Footer */
+        footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <h1>Camden Scouts</h1>
+                </div>
+                <nav>
+                    <a href="#" class="nav-link active" onclick="showPage('home')">Home</a>
+                    <a href="#" class="nav-link" onclick="showPage('learners')">Scouts</a>
+                    <a href="#" class="nav-link" onclick="showPage('apply')">Apply</a>
+                    <a href="#" class="nav-link" onclick="showPage('about')">About</a>
+                    <a href="#" class="nav-link" onclick="showPage('contact')">Contact</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Home Page -->
+        <section id="home" class="page active">
+            <div class="container">
+                <div class="page-header">
+                    <h1>Welcome to Camden Scouts</h1>
+                    <p>Building future leaders through adventure</p>
+                </div>
+                
+                <div class="card">
+                    <h2>Home Page Content</h2>
+                    <p>This is the home page. You successfully navigated here!</p>
+                    <p>Try clicking other navigation links above.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Scouts Page -->
+        <section id="learners" class="page">
+            <div class="container">
+                <div class="page-header">
+                    <h1>Our Scouts</h1>
+                    <p>Meet our scout members</p>
+                </div>
+                
+                <div class="card">
+                    <h2>Scouts Page Content</h2>
+                    <p>This is the scouts page. Navigation is working!</p>
+                    <ul>
+                        <li>John Smith - Grade 5</li>
+                        <li>Sarah Johnson - Grade 4</li>
+                        <li>Michael Brown - Grade 6</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Apply Page -->
+        <section id="apply" class="page">
+            <div class="container">
+                <div class="page-header">
+                    <h1>Apply for Scouts</h1>
+                    <p>Join our program today</p>
+                </div>
+                
+                <div class="card">
+                    <h2>Application Form</h2>
+                    <p>This is the application page.</p>
+                    <form>
+                        <div style="margin-bottom: 1rem;">
+                            <label>Student Name:</label>
+                            <input type="text" style="padding: 5px; width: 100%; margin-top: 5px;">
+                        </div>
+                        <div style="margin-bottom: 1rem;">
+                            <label>Grade:</label>
+                            <select style="padding: 5px; width: 100%; margin-top: 5px;">
+                                <option>Grade 1</option>
+                                <option>Grade 2</option>
+                                <option>Grade 3</option>
+                            </select>
+                        </div>
+                        <button type="button" onclick="showPage('success')" style="padding: 10px 20px; background: #7A0A0A; color: white; border: none; border-radius: 5px;">Submit Application</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Page -->
+        <section id="about" class="page">
+            <div class="container">
+                <div class="page-header">
+                    <h1>About Us</h1>
+                    <p>Learn about Camden Scouts</p>
+                </div>
+                
+                <div class="card">
+                    <h2>About Our Program</h2>
+                    <p>This is the about page.</p>
+                    <p>We've been building character in youth since 1995.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Page -->
+        <section id="contact" class="page">
+            <div class="container">
+                <div class="page-header">
+                    <h1>Contact Us</h1>
+                    <p>Get in touch</p>
+                </div>
+                
+                <div class="card">
+                    <h2>Contact Information</h2>
+                    <p>This is the contact page.</p>
+                    <p>Email: scouts@camden.edu.za</p>
+                    <p>Phone: (012) 345-6789</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Success Page -->
+        <section id="success" class="page">
+            <div class="container">
+                <div class="page-header">
+                    <h1>Application Submitted!</h1>
+                    <p>Thank you for applying</p>
+                </div>
+                
+                <div class="card">
+                    <h2>Success!</h2>
+                    <p>Your application has been received.</p>
+                    <button onclick="showPage('home')" style="padding: 10px 20px; background: #7A0A0A; color: white; border: none; border-radius: 5px;">Back to Home</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Camden Combined School Scouts</p>
+        </div>
+    </footer>
+
+    <script>
+        // Simple navigation function
+        function showPage(pageId) {
+            console.log('Showing page:', pageId); // Debug log
+            
+            // Hide all pages
+            var pages = document.querySelectorAll('.page');
+            for (var i = 0; i < pages.length; i++) {
+                pages[i].classList.remove('active');
+            }
+            
+            // Show selected page
+            var selectedPage = document.getElementById(pageId);
+            if (selectedPage) {
+                selectedPage.classList.add('active');
+            }
+            
+            // Update active nav link
+            var navLinks = document.querySelectorAll('.nav-link');
+            for (var i = 0; i < navLinks.length; i++) {
+                navLinks[i].classList.remove('active');
+            }
+            
+            // Find and activate current nav link
+            var currentNav = document.querySelector('.nav-link[onclick="showPage(\'' + pageId + '\')"]');
+            if (currentNav) {
+                currentNav.classList.add('active');
+            }
+        }
+    </script>
+</body>
+</html>

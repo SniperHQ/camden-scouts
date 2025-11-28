@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Camden Scouts - Frontend Preview</title>
+    <style>
+        /* Import all the CSS we created */
+        :root {
+            --maroon: #7A0A0A;
+            --gold: #D4AF37;
+            --dark-gray: #333;
+            --light-gray: #f8f9fa;
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--dark-gray);
+            background: var(--light-gray);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        /* Header Styles */
+        .header {
+            background: var(--white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+        }
+
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .brand-text h1 {
+            color: var(--maroon);
+            font-size: 1.5rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .brand-text p {
+            color: var(--dark-gray);
+            font-size: 0.9rem;
+        }
+
+        .nav {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+            color: var(--dark-gray);
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-link:hover {
+            background: var(--light-gray);
+            transform: translateY(-2px);
+        }
+
+        .nav-link.highlight {
+            background: var(--gold);
+            color: white;
+        }
+
+        .nav-link.highlight:hover {
+            background: #b8941f;
+        }
+
+        .mobile-menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--maroon);
+        }
+
+        /* Main Content */
+        .main {
+            min-height: 80vh;
+            padding: 2rem 0;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .page-header h1 {
+            color: var(--maroon);
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .page-header p {
+            font-size: 1.2rem;
+            color: #666;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Application Form Styles */
+        .application-form-container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .application-form {
+            padding: 2rem;
+        }
+
+        .form-section {
+            margin-bottom: 2.5rem;
+            padding-bottom: 2rem;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--maroon);
+            margin-bottom: 1.5rem;
+            font-size: 1.25rem;
+            font-weight: 600;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .form-group label {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #333;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            padding: 0.75rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--maroon);
+            box-shadow: 0 0 0 3px rgba(122, 10, 10, 0.1);
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: var(--maroon);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #5a0808;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #545b62;
+        }
+
+        .btn-large {
+            padding: 1rem 2rem;
+            font-size: 1.1rem;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: flex-end;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 2px solid #f0f0f0;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--dark-gray);
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 3rem;
+        }
+
+        /* Success Page */
+        .success-container {
+            text-align: center;
+            max-width: 600px;
+            margin: 2rem auto;
+            padding: 3rem 2rem;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .success-icon {
+            margin-bottom: 1.5rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .mobile-menu-toggle {
+                display: block;
+            }
+
+            .nav {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: white;
+                flex-direction: column;
+                padding: 1rem;
+                box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            }
+
+            .nav.active {
+                display: flex;
+            }
+
+            .application-form {
+                padding: 1rem;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-actions {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="nav-brand">
+                <div class="school-emblem">
+                    <svg width="40" height="40" viewBox="0 0 40 40" fill="#7A0A0A">
+                        <path d="M20 2L30 8V16L20 22L10 16V8L20 2Z M20 22L30 16V24L20 30L10 24V16L20 22Z M20 30L30 24V32L20 38L10 32V24L20 30Z"/>
+                    </svg>
+                </div>
+                <div class="brand-text">
+                    <h1>Camden Combined School</h1>
+                    <p>Scout Management System</p>
+                </div>
+            </div>
+            
+            <!-- Mobile Menu Button -->
+            <button class="mobile-menu-toggle" id="mobileMenuToggle">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/>
+                </svg>
+            </button>
+
+            <!-- Navigation -->
+            <nav class="nav" id="mainNav">
+                <a href="#home" class="nav-link">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/>
+                    </svg>
+                    Home
+                </a>
+                <a href="#learners" class="nav-link">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/>
+                    </svg>
+                    View Scouts
+                </a>
+                <a href="#apply" class="nav-link highlight">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/>
+                    </svg>
+                    Apply for Scout
+                </a>
+                <a href="#login" class="nav-link">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/>
+                    </svg>
+                    Login
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content - Application Form -->
+    <main class="main">
+        <div class="container">
+            <div class="page-header">
+                <h1>Apply for Scout Membership</h1>
+                <p>Complete the form below to register your child for the Camden Combined School Scout program</p>
+            </div>
+
+            <div class="application-form-container">
+                <form class="application-form" id="previewForm">
+                    <!-- Parent/Guardian Information -->
+                    <div class="form-section">
+                        <h3 class="section-title">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                            </svg>
+                            Parent/Guardian Information
+                        </h3>
+                        
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="parent_name">Full Name *</label>
+                                <input type="text" id="parent_name" name="parent_name" required 
+                                       placeholder="Enter your full name">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="parent_email">Email Address *</label>
+                                <input type="email" id="parent_email" name="parent_email" required 
+                                       placeholder="your.email@example.com">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="parent_phone">Phone Number *</label>
+                                <input type="tel" id="parent_phone" name="parent_phone" required 
+                                       placeholder="+27 12 345 6789">
+                            </div>
+                            
+                            <div class="form-group full-width">
+                                <label for="parent_address">Home Address *</label>
+                                <textarea id="parent_address" name="parent_address" required 
+                                          placeholder="Enter your complete home address" rows="3"></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Learner Information -->
+                    <div class="form-section">
+                        <h3 class="section-title">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/>
+                            </svg>
+                            Learner Information
+                        </h3>
+                        
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="first_name">First Name *</label>
+                                <input type="text" id="first_name" name="first_name" required 
+                                       placeholder="Learner's first name">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="last_name">Last Name *</label>
+                                <input type="text" id="last_name" name="last_name" required 
+                                       placeholder="Learner's last name">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="learner_number">Learner Number *</label>
+                                <input type="text" id="learner_number" name="learner_number" required 
+                                       placeholder="School assigned number">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="date_of_birth">Date of Birth *</label>
+                                <input type="date" id="date_of_birth" name="date_of_birth" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="grade">Grade *</label>
+                                <select id="grade" name="grade" required>
+                                    <option value="">Select Grade</option>
+                                    <option value="1">Grade 1</option>
+                                    <option value="2">Grade 2</option>
+                                    <option value="3">Grade 3</option>
+                                    <option value="4">Grade 4</option>
+                                    <option value="5">Grade 5</option>
+                                    <option value="6">Grade 6</option>
+                                    <option value="7">Grade 7</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="gender">Gender *</label>
+                                <select id="gender" name="gender" required>
+                                    <option value="">Select Gender</option>
+                                    <option value="M">Male</option>
+                                    <option value="F">Female</option>
+                                    <option value="O">Other</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group full-width">
+                                <label for="medical_conditions">Medical Conditions/Allergies</label>
+                                <textarea id="medical_conditions" name="medical_conditions" 
+                                          placeholder="List any medical conditions, allergies, or special requirements" 
+                                          rows="3"></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Submit Section -->
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary btn-large">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+                            </svg>
+                            Submit Application
+                        </button>
+                        <button type="button" class="btn btn-secondary" onclick="showSuccess()">
+                            Preview Success Page
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 Camden Combined School Scout Management System</p>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Navigation Toggle
+        document.getElementById('mobileMenuToggle').addEventListener('click', function() {
+            document.getElementById('mainNav').classList.toggle('active');
+        });
+
+        // Form submission for preview
+        document.getElementById('previewForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            showSuccess();
+        });
+
+        // Show success page
+        function showSuccess() {
+            const mainContent = document.querySelector('.main .container');
+            mainContent.innerHTML = `
+                <div class="success-container">
+                    <div class="success-icon">
+                        <svg width="80" height="80" viewBox="0 0 24 24" fill="#D4AF37">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                        </svg>
+                    </div>
+                    
+                    <h1>Application Submitted Successfully!</h1>
+                    
+                    <div class="success-details">
+                        <p>Thank you for applying to the Camden Combined School Scout program. Your application has been received and is pending approval.</p>
+                        
+                        <div class="next-steps" style="background: #f8f9fa; padding: 1.5rem; border-radius: 8px; margin: 1.5rem 0; text-align: left;">
+                            <h3 style="color: #7A0A0A; margin-bottom: 1rem;">What happens next?</h3>
+                            <ul style="list-style: none; padding: 0;">
+                                <li style="padding: 0.5rem 0; padding-left: 1.5rem; position: relative;">✓ Your application will be reviewed by our Scout leadership team</li>
+                                <li style="padding: 0.5rem 0; padding-left: 1.5rem; position: relative;">✓ You will receive an email notification once approved</li>
+                                <li style="padding: 0.5rem 0; padding-left: 1.5rem; position: relative;">✓ Approval typically takes 2-3 business days</li>
+                                <li style="padding: 0.5rem 0; padding-left: 1.5rem; position: relative;">✓ Once approved, you'll receive program instructions</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="success-actions" style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+                        <button onclick="location.reload()" class="btn btn-primary">Submit Another Application</button>
+                        <button onclick="showForm()" class="btn btn-secondary">Back to Form</button>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Show form again
+        function showForm() {
+            location.reload();
+        }
+
+        // Age calculation
+        document.getElementById('date_of_birth').addEventListener('change', function() {
+            const dob = new Date(this.value);
+            const today = new Date();
+            let age = today.getFullYear() - dob.getFullYear();
+            const monthDiff = today.getMonth() - dob.getMonth();
+            
+            if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < dob.getDate())) {
+                age--;
+            }
+            
+            // Remove existing age display
+            const existingAge = document.getElementById('ageDisplay');
+            if (existingAge) existingAge.remove();
+            
+            // Create age display
+            const ageDisplay = document.createElement('div');
+            ageDisplay.id = 'ageDisplay';
+            ageDisplay.style.color = '#7A0A0A';
+            ageDisplay.style.fontWeight = '600';
+            ageDisplay.style.marginTop = '0.5rem';
+            ageDisplay.textContent = `Age: ${age} years`;
+            
+            this.parentNode.appendChild(ageDisplay);
+        });
+    </script>
+</body>
+</html>
